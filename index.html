@@ -1,0 +1,2410 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="MT, librería independiente: novela, poesía, ensayo y novela negra con envíos a toda la península."/>
+    <meta name="theme-color" content="#f7f1e7" />
+    <meta property="og:title" content="MT — Librería independiente" />
+    <meta
+      property="og:description"
+      content="Doce libros escogidos uno a uno, con cesta y envío gratis a partir de 45 €."/>
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>MT — Librería independiente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Spectral:wght@400;500;600&display=swap"
+      rel="stylesheet"/>
+    <style>
+/*
+ * MT — versión HTML, CSS y JavaScript.
+ * Toda la identidad visual se controla desde estas variables.
+ */
+:root {
+  color-scheme: light;
+  --background: oklch(0.975 0.018 85);
+  --foreground: oklch(0.26 0.035 60);
+  --card: oklch(0.99 0.012 88);
+  --primary: oklch(0.53 0.155 44);
+  --primary-deep: oklch(0.42 0.13 32);
+  --primary-foreground: oklch(0.975 0.018 85);
+  --secondary: oklch(0.93 0.032 82);
+  --muted: oklch(0.935 0.022 82);
+  --muted-foreground: oklch(0.48 0.035 62);
+  --accent: oklch(0.885 0.085 85);
+  --border: oklch(0.855 0.032 76);
+  --brass: oklch(0.7 0.125 82);
+  --danger: oklch(0.52 0.19 25);
+  --paper-gradient: linear-gradient(180deg, oklch(0.99 0.012 88), oklch(0.955 0.024 82));
+  --clay-gradient: linear-gradient(135deg, oklch(0.58 0.16 44), oklch(0.44 0.14 30));
+  --brass-gradient: linear-gradient(135deg, oklch(0.8 0.13 85), oklch(0.63 0.12 70));
+  --shadow-soft: 0 1px 2px oklch(0.26 0.035 60 / 6%), 0 8px 24px -12px oklch(0.26 0.035 60 / 14%);
+  --shadow-lift: 0 2px 4px oklch(0.26 0.035 60 / 8%), 0 18px 40px -18px oklch(0.26 0.035 60 / 24%);
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "Spectral", "Iowan Old Style", Georgia, serif;
+  --radius: 0.55rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+body,
+button,
+input,
+select {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--accent);
+}
+
+.shell {
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.65rem 1rem;
+  transform: translateY(-180%);
+  border-radius: var(--radius);
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.announcement {
+  padding: 0.48rem 1rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklch, var(--background) 94%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.header-inner {
+  display: flex;
+  min-height: 5.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.brand-tagline {
+  max-width: 6rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-display);
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  font-size: 0.92rem;
+}
+
+.main-nav a {
+  position: relative;
+  padding-block: 0.5rem;
+}
+
+.main-nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  content: "";
+  transform: scaleX(0);
+  background: var(--primary);
+  transition: transform 180ms ease;
+}
+
+.main-nav a:hover,
+.main-nav a.is-active {
+  color: var(--primary);
+}
+
+.main-nav a:hover::after,
+.main-nav a.is-active::after {
+  transform: scaleX(1);
+}
+
+.cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+}
+
+.cart-link:hover {
+  background: var(--secondary);
+  color: var(--primary);
+}
+
+.cart-link svg,
+.button svg,
+.text-button svg,
+.section-link svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+}
+
+.cart-count {
+  display: inline-grid;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--paper-gradient);
+}
+
+.paper-grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.paper-grain::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: radial-gradient(oklch(0.4 0.03 60 / 7%) 0.5px, transparent 0.6px);
+  background-size: 4px 4px;
+}
+
+.hero-inner {
+  display: grid;
+  align-items: center;
+  gap: 3.5rem;
+  padding-block: 5rem;
+  grid-template-columns: 1.1fr 0.9fr;
+}
+
+.eyebrow,
+.smallcaps {
+  margin-bottom: 0.8rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 12ch;
+  margin-bottom: 1.4rem;
+  font-size: clamp(3rem, 6vw, 4.8rem);
+  line-height: 1.02;
+}
+
+.hero-copy {
+  max-width: 32rem;
+  margin-bottom: 1.8rem;
+  color: var(--muted-foreground);
+  font-size: 1.12rem;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.2rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button-clay {
+  background: var(--clay-gradient);
+  box-shadow: var(--shadow-soft);
+  color: var(--primary-foreground);
+}
+
+.button-clay:hover {
+  box-shadow: var(--shadow-lift);
+}
+
+.button-brass {
+  background: var(--brass-gradient);
+  color: var(--foreground);
+}
+
+.button-outline {
+  border-color: var(--border);
+  background: transparent;
+}
+
+.button-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.button-ghost,
+.text-button {
+  background: transparent;
+  color: var(--muted-foreground);
+}
+
+.button-ghost:hover,
+.text-button:hover {
+  color: var(--primary);
+}
+
+.button-lg {
+  min-height: 3.15rem;
+  padding-inline: 1.45rem;
+}
+
+.button-sm {
+  min-height: 2.3rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.button-full {
+  width: 100%;
+}
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem;
+  border: 0;
+  font-size: 0.85rem;
+}
+
+.hero-covers {
+  position: relative;
+  width: 100%;
+  max-width: 30rem;
+  height: 26rem;
+  margin-inline: auto;
+}
+
+.hero-book {
+  position: absolute;
+  width: 30%;
+  transition: transform 250ms ease;
+}
+
+.hero-book:hover {
+  z-index: 20 !important;
+  transform: translateY(-0.6rem) rotate(var(--rotation)) !important;
+}
+
+.section {
+  padding-block: 4.5rem;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+}
+
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--primary);
+  font-size: 0.88rem;
+}
+
+.book-grid {
+  display: grid;
+  gap: 2.5rem 1.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.book-grid-featured {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.book-card {
+  min-width: 0;
+}
+
+.book-cover-link {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.cover {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 11% 10%;
+  border: 1px solid oklch(0.26 0.035 60 / 12%);
+  border-radius: 2px 5px 5px 2px;
+  box-shadow: var(--shadow-soft);
+  font-family: var(--font-display);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.cover::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 5%;
+  width: 1px;
+  content: "";
+  background: currentColor;
+  opacity: 0.18;
+}
+
+.book-cover-link:hover .cover {
+  transform: translateY(-0.35rem) rotate(-0.5deg);
+  box-shadow: var(--shadow-lift);
+}
+
+.cover-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: clamp(1rem, 2vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.cover-author {
+  font-size: clamp(0.62rem, 1.2vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.cover-year {
+  position: absolute;
+  right: 9%;
+  bottom: 8%;
+  font-size: 0.62rem;
+  opacity: 0.75;
+}
+
+.cover-author {
+  padding-right: 1.8rem;
+}
+
+.cover-sm .cover-title {
+  font-size: clamp(0.72rem, 1.5vw, 1rem);
+  -webkit-line-clamp: 4;
+}
+
+.cover-sm .cover-author {
+  font-size: clamp(0.42rem, 0.8vw, 0.58rem);
+}
+
+.cover-sm .cover-year {
+  font-size: 0.46rem;
+}
+
+.cover-xs {
+  padding: 9%;
+}
+
+.cover-xs .cover-title {
+  font-size: 0.77rem;
+  -webkit-line-clamp: 3;
+}
+
+.cover-xs .cover-author {
+  padding-right: 0;
+  font-size: 0.43rem;
+}
+
+.cover-xs .cover-year {
+  display: none;
+}
+
+.cover-lg .cover-title {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.cover-lg .cover-author {
+  font-size: 0.75rem;
+}
+
+.cover-clay {
+  background: linear-gradient(160deg, oklch(0.6 0.15 44), oklch(0.4 0.12 32));
+  color: oklch(0.97 0.02 85);
+}
+
+.cover-ink {
+  background: linear-gradient(160deg, oklch(0.34 0.04 60), oklch(0.19 0.03 55));
+  color: oklch(0.95 0.02 85);
+}
+
+.cover-moss {
+  background: linear-gradient(160deg, oklch(0.54 0.09 145), oklch(0.34 0.07 150));
+  color: oklch(0.96 0.02 90);
+}
+
+.cover-ochre {
+  background: linear-gradient(160deg, oklch(0.77 0.13 82), oklch(0.6 0.11 70));
+  color: oklch(0.24 0.04 60);
+}
+
+.cover-plum {
+  background: linear-gradient(160deg, oklch(0.47 0.11 350), oklch(0.3 0.1 340));
+  color: oklch(0.96 0.02 85);
+}
+
+.cover-sand {
+  background: linear-gradient(160deg, oklch(0.92 0.055 85), oklch(0.79 0.07 78));
+  color: oklch(0.26 0.04 60);
+}
+
+.cover-sea {
+  background: linear-gradient(160deg, oklch(0.52 0.085 225), oklch(0.33 0.07 235));
+  color: oklch(0.96 0.02 90);
+}
+
+.cover-rust {
+  background: linear-gradient(160deg, oklch(0.57 0.14 55), oklch(0.38 0.11 45));
+  color: oklch(0.97 0.02 85);
+}
+
+.book-genre {
+  margin-bottom: 0.25rem;
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.book-card h3 {
+  margin-bottom: 0.25rem;
+  font-size: 1.18rem;
+}
+
+.book-card h3 a:hover {
+  color: var(--primary);
+}
+
+.book-author {
+  margin-bottom: 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+}
+
+.book-buy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.book-price {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.genre-band {
+  border-block: 1px solid var(--border);
+  background: color-mix(in oklch, var(--secondary) 55%, transparent);
+}
+
+.genre-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+  padding-block: 2.5rem;
+}
+
+.genre-inner .smallcaps {
+  margin: 0;
+}
+
+.genre-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.genre-list a {
+  display: inline-block;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 0.85rem;
+}
+
+.genre-list a:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.club-card {
+  padding: 3.5rem 2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.club-quote {
+  max-width: 45rem;
+  margin: 0 auto 1.8rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.4;
+}
+
+.page-header {
+  margin-bottom: 2.5rem;
+}
+
+.page-header h1 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}
+
+.page-header > p:last-child {
+  max-width: 40rem;
+  margin-bottom: 0;
+  color: var(--muted-foreground);
+}
+
+.catalog-layout {
+  display: grid;
+  align-items: start;
+  gap: 2.5rem;
+  grid-template-columns: 14rem 1fr;
+}
+
+.filters {
+  position: sticky;
+  top: 7rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.filter-group {
+  margin-bottom: 1.25rem;
+}
+
+.filter-group label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.input,
+.select {
+  width: 100%;
+  min-height: 2.8rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.input::placeholder {
+  color: var(--muted-foreground);
+  opacity: 0.75;
+}
+
+.input:focus,
+.select:focus {
+  border-color: var(--primary);
+}
+
+.results-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+}
+
+.catalog-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.empty-state {
+  max-width: 42rem;
+  margin-inline: auto;
+  padding-block: 6rem;
+  text-align: center;
+}
+
+.empty-state h1,
+.empty-state h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.empty-state p:not(.smallcaps) {
+  max-width: 30rem;
+  margin: 0 auto 1.8rem;
+  color: var(--muted-foreground);
+}
+
+.detail-layout {
+  display: grid;
+  align-items: start;
+  gap: 4rem;
+  grid-template-columns: minmax(15rem, 0.72fr) 1.28fr;
+}
+
+.detail-cover {
+  max-width: 22rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+}
+
+.back-link:hover {
+  color: var(--primary);
+}
+
+.detail-info h1 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+}
+
+.detail-author {
+  color: var(--muted-foreground);
+  font-size: 1.1rem;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+}
+
+.stars {
+  color: var(--primary);
+  letter-spacing: 0.08em;
+}
+
+.detail-blurb {
+  max-width: 38rem;
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.excerpt {
+  margin: 1.8rem 0;
+  padding: 0.4rem 0 0.4rem 1.3rem;
+  border-left: 3px solid var(--brass);
+  color: var(--muted-foreground);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 1.8rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list li {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+}
+
+.purchase-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.8rem;
+  padding-block: 1.5rem;
+  border-block: 1px solid var(--border);
+}
+
+.purchase-price {
+  margin-right: auto;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.quantity-field label {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.7rem;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.stepper button {
+  display: grid;
+  width: 2.5rem;
+  height: 2.7rem;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 1.15rem;
+}
+
+.stepper button:hover {
+  background: var(--secondary);
+  color: var(--primary);
+}
+
+.stepper output {
+  min-width: 2rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper-sm button {
+  width: 2rem;
+  height: 2.15rem;
+}
+
+.stock-note {
+  margin-top: 0.8rem;
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+}
+
+.book-facts {
+  display: grid;
+  gap: 0.7rem 1.5rem;
+  margin: 1.5rem 0 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.book-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+
+.book-facts dt {
+  color: var(--muted-foreground);
+}
+
+.book-facts dd {
+  margin: 0;
+  text-align: right;
+}
+
+.cart-layout,
+.checkout-layout {
+  display: grid;
+  align-items: start;
+  gap: 3rem;
+  grid-template-columns: 1.55fr 1fr;
+}
+
+.cart-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cart-list {
+  margin: 0;
+  padding: 0;
+  border-block: 1px solid var(--border);
+  list-style: none;
+}
+
+.cart-item {
+  display: flex;
+  gap: 1.25rem;
+  padding-block: 1.5rem;
+}
+
+.cart-item + .cart-item {
+  border-top: 1px solid var(--border);
+}
+
+.cart-item-cover {
+  width: 6.5rem;
+  flex-shrink: 0;
+}
+
+.cart-item-info {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.cart-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+}
+
+.cart-item h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.cart-item-price {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-item-meta {
+  margin-bottom: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+}
+
+.cart-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.summary {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+
+.summary-lines {
+  margin: 0 0 1.5rem;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.summary-line dt {
+  color: var(--muted-foreground);
+}
+
+.summary-line dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.summary-total {
+  margin-top: 0.65rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.summary-total dt {
+  color: var(--foreground);
+}
+
+.shipping-progress {
+  margin-bottom: 1.25rem;
+  padding: 0.9rem;
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--secondary);
+  font-size: 0.82rem;
+}
+
+.shipping-progress p {
+  margin-bottom: 0.55rem;
+}
+
+.shipping-progress p:last-child {
+  margin-bottom: 0;
+}
+
+.progress-track {
+  overflow: hidden;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: var(--background);
+}
+
+.progress-value {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--clay-gradient);
+  transition: width 300ms ease;
+}
+
+.summary-continue {
+  display: block;
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.summary-continue:hover {
+  color: var(--primary);
+}
+
+.checkout-form {
+  display: grid;
+  gap: 2rem;
+}
+
+.form-section {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-section legend {
+  margin-bottom: 1rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.form-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.choice-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  cursor: pointer;
+}
+
+.choice-card:has(input:checked) {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.choice-card input {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.3rem;
+  accent-color: var(--primary);
+}
+
+.choice-title,
+.choice-description {
+  display: block;
+}
+
+.choice-title {
+  font-weight: 500;
+}
+
+.choice-description {
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+}
+
+.demo-note,
+.secure-note {
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.demo-note {
+  padding: 0.8rem;
+  border-radius: var(--radius);
+  background: var(--secondary);
+}
+
+.confirmation {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: 3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow-lift);
+  text-align: center;
+}
+
+.confirmation-icon {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: 0 auto 1.2rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--primary);
+  font-size: 1.6rem;
+}
+
+.confirmation h1 {
+  margin-bottom: 0.8rem;
+  font-size: 2.6rem;
+}
+
+.confirmation > p:not(.smallcaps, .demo-note) {
+  color: var(--muted-foreground);
+}
+
+.order-lines {
+  margin-block: 2rem;
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--border);
+  text-align: left;
+}
+
+.order-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.25rem;
+  font-size: 0.88rem;
+}
+
+.order-line span:first-child {
+  color: var(--muted-foreground);
+}
+
+.order-total {
+  margin-top: 0.6rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.site-footer {
+  margin-top: 4rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid var(--border);
+  background: var(--secondary);
+}
+
+.footer-grid {
+  display: grid;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+}
+
+.footer-grid h2 {
+  margin-bottom: 0.9rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.footer-grid p,
+.footer-grid a:not(.brand) {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+}
+
+.footer-grid a:not(.brand):hover {
+  color: var(--primary);
+}
+
+.footer-brand {
+  margin-bottom: 1rem;
+}
+
+.footer-grid > div:first-child p {
+  max-width: 15rem;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.2rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+}
+
+.toast {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  max-width: min(24rem, calc(100% - 2.5rem));
+  padding: 0.85rem 1.1rem;
+  transform: translateY(1rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--foreground);
+  box-shadow: var(--shadow-lift);
+  color: var(--background);
+  font-size: 0.88rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.toast.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.noscript {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  padding: 1rem;
+  background: var(--danger);
+  color: var(--primary-foreground);
+  text-align: center;
+}
+
+.rise-in {
+  animation: rise-in 500ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes rise-in {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 960px) {
+  .main-nav {
+    gap: 1rem;
+  }
+
+  .main-nav a:nth-child(n + 3) {
+    display: none;
+  }
+
+  .hero-inner {
+    gap: 2rem;
+    grid-template-columns: 1fr 0.8fr;
+  }
+
+  .book-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .catalog-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    position: static;
+    display: grid;
+    gap: 0.8rem;
+    grid-template-columns: 1.4fr 1fr 1fr auto;
+  }
+
+  .filter-group {
+    margin: 0;
+  }
+
+  .filters .text-button {
+    align-self: end;
+    margin-bottom: 0.55rem;
+  }
+
+  .catalog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .detail-layout {
+    gap: 2.5rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .shell {
+    width: min(100% - 2rem, 72rem);
+  }
+
+  .announcement {
+    font-size: 0.63rem;
+  }
+
+  .header-inner {
+    min-height: 4.5rem;
+    gap: 0.6rem;
+  }
+
+  .brand-tagline,
+  .cart-label {
+    display: none;
+  }
+
+  .main-nav {
+    margin-left: auto;
+    gap: 0.9rem;
+    font-size: 0.82rem;
+  }
+
+  .hero-inner {
+    padding-block: 3.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    max-width: 14ch;
+    font-size: clamp(2.75rem, 12vw, 4rem);
+  }
+
+  .hero-covers {
+    max-width: 25rem;
+    height: 20rem;
+  }
+
+  .section {
+    padding-block: 3.5rem;
+  }
+
+  .book-grid,
+  .book-grid-featured,
+  .catalog-grid {
+    gap: 2rem 1.1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .book-buy {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .book-buy .button {
+    width: 100%;
+  }
+
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filters .filter-group:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .detail-layout,
+  .cart-layout,
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-cover {
+    width: min(70%, 19rem);
+    margin-inline: auto;
+  }
+
+  .summary {
+    position: static;
+  }
+
+  .cart-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 460px) {
+  .main-nav a:nth-child(2) {
+    display: none;
+  }
+
+  .hero-covers {
+    height: 16rem;
+  }
+
+  .cover-title {
+    font-size: 1rem;
+  }
+
+  .book-card h3 {
+    font-size: 1.02rem;
+  }
+
+  .book-author {
+    font-size: 0.8rem;
+  }
+
+  .filters,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filters .filter-group:first-child {
+    grid-column: auto;
+  }
+
+  .cart-item {
+    gap: 0.9rem;
+  }
+
+  .cart-item-cover {
+    width: 5rem;
+  }
+
+  .cart-item-top {
+    flex-direction: column;
+  }
+
+  .purchase-price {
+    width: 100%;
+  }
+
+  .book-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .confirmation {
+    padding: 2rem 1.25rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <div class="announcement">
+      Envío gratis a partir de 45 € · Península en 24-48 h
+    </div>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#/" aria-label="MT, ir al inicio">
+          <span class="brand-name">MT</span>
+          <span class="brand-tagline">Librería independiente</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a href="#/" data-nav="inicio">Inicio</a>
+          <a href="#/catalogo" data-nav="catalogo">Catálogo</a>
+          <a href="#/catalogo?genero=Poes%C3%ADa&amp;orden=destacado">Poesía</a>
+          <a href="#/catalogo?genero=Novela%20negra&amp;orden=destacado">Novela negra</a>
+        </nav>
+
+        <a class="cart-link" href="#/cesta" aria-label="Abrir la cesta">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 8h12l1 13H5L6 8Z" />
+            <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+          </svg>
+          <span class="cart-label">Cesta</span>
+          <span id="cart-count" class="cart-count" aria-live="polite">0</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="contenido" tabindex="-1"></main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div>
+          <a class="brand footer-brand" href="#/">
+            <span class="brand-name">MT</span>
+            <span class="brand-tagline">Librería independiente</span>
+          </a>
+          <p>Libros escogidos con calma para leerlos despacio.</p>
+        </div>
+        <div>
+          <h2>La tienda</h2>
+          <a href="#/catalogo">Todo el catálogo</a>
+          <a href="#/catalogo?orden=novedad">Novedades</a>
+          <a href="#/cesta">Tu cesta</a>
+        </div>
+        <div>
+          <h2>Ven a vernos</h2>
+          <p>Calle del Tintero 12, 28004 Madrid</p>
+          <p>Lunes a sábado, 10:00 – 20:30</p>
+        </div>
+        <div>
+          <h2>Hablemos</h2>
+          <a href="mailto:hola@vellonlibros.example">hola@vellonlibros.example</a>
+          <a href="tel:+34910000000">+34 910 000 000</a>
+        </div>
+      </div>
+      <div class="shell footer-bottom">
+        <span>© <span id="current-year"></span> MT</span>
+        <span>Catálogo y datos de contacto de demostración</span>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <noscript>
+      <p class="noscript">Activa JavaScript para ver el catálogo y usar la cesta.</p>
+    </noscript>
+      <script>
+"use strict";
+
+// Catálogo de demostración. Sustituye estos datos por los libros reales.
+const books = [
+  {
+    id: "la-sombra-del-alamo",
+    title: "La sombra del álamo",
+    author: "Renata Solís",
+    year: 2021,
+    genre: "Novela",
+    pages: 328,
+    price: 21.9,
+    rating: 4.6,
+    reviews: 412,
+    stock: 14,
+    blurb: "Tres generaciones de una familia se reúnen en la casa materna justo el verano en que el álamo del patio se seca. Un retrato íntimo sobre la memoria y los silencios heredados.",
+    excerpt: "Nadie en la familia había aprendido a nombrar las cosas; aprendimos a regarlas, a esperar, a mirarlas desde la ventana.",
+    cover: "moss",
+    tags: ["Familiar", "Memoria", "Finalista premio nacional"],
+  },
+  {
+    id: "el-jardin-de-las-maquinas",
+    title: "El jardín de las máquinas",
+    author: "Iván Berenguer",
+    year: 2019,
+    genre: "Ciencia ficción",
+    pages: 402,
+    price: 24.5,
+    rating: 4.4,
+    reviews: 289,
+    stock: 9,
+    blurb: "En una ciudad donde el agua se cultiva en invernaderos automatizados, una ingeniera descubre que las máquinas han empezado a mentir. Primera parte de la trilogía del Jardín.",
+    excerpt: "Las bombas llevaban treinta años regando el mismo surco. Esa mañana, por primera vez, eligieron otro.",
+    cover: "sea",
+    tags: ["Distopía", "Trilogía", "Recomendado"],
+  },
+  {
+    id: "cartas-a-una-desconocida",
+    title: "Cartas a una desconocida",
+    author: "Lucía Ferrán",
+    year: 2023,
+    genre: "Epistolar",
+    pages: 214,
+    price: 17.9,
+    rating: 4.8,
+    reviews: 731,
+    stock: 22,
+    blurb: "Un librero de barrio escribe cada noche a la clienta que dejó de venir. Un libro breve, tierno y punzante sobre la soledad elegida.",
+    excerpt: "Guardo su libro a la izquierda del mostrador, donde la luz de la tarde lo alcanza a las seis.",
+    cover: "clay",
+    tags: ["Bestseller", "Breve", "Club de lectura"],
+  },
+  {
+    id: "norte-silencioso",
+    title: "Norte silencioso",
+    author: "Andrés Kuri",
+    year: 2018,
+    genre: "Novela negra",
+    pages: 366,
+    price: 22,
+    rating: 4.2,
+    reviews: 198,
+    stock: 6,
+    blurb: "Una investigadora vuelve al pueblo donde creció para cerrar un caso que su padre dejó a medias. Nieve, secretos y una comunidad que prefiere no recordar.",
+    excerpt: "En este pueblo las desapariciones se cuentan en voz baja, como si gritarlas las hiciera oficiales.",
+    cover: "ink",
+    tags: ["Misterio", "Serie Mireles", "Novela negra"],
+  },
+  {
+    id: "manual-de-ligereza",
+    title: "Manual de ligereza",
+    author: "Sofía Alcaraz",
+    year: 2022,
+    genre: "Ensayo",
+    pages: 176,
+    price: 16.5,
+    rating: 4.5,
+    reviews: 356,
+    stock: 18,
+    blurb: "Doce ensayos sobre el arte de soltar: objetos, culpas, planes y gente. Un ensayo luminoso sobre cómo ocupar menos espacio en el mundo sin desaparecer.",
+    excerpt: "La ligereza no es falta de peso: es la decisión de no cargar lo que ya no sostiene nada.",
+    cover: "sand",
+    tags: ["Ensayo", "No ficción", "Novedad"],
+  },
+  {
+    id: "los-dias-de-vidrio",
+    title: "Los días de vidrio",
+    author: "Marta Quintana",
+    year: 2020,
+    genre: "Poesía",
+    pages: 96,
+    price: 14,
+    rating: 4.7,
+    reviews: 143,
+    stock: 11,
+    blurb: "Poemas escritos durante un año de encierro, en los que cada sección corresponde a una estación y a una habitación de la casa.",
+    excerpt: "Aprendí el nombre de las cosas por su ruido: la lluvia en la claraboya, la taza, tu ausencia.",
+    cover: "plum",
+    tags: ["Poesía", "Ilustrado", "Edición limitada"],
+  },
+  {
+    id: "el-ultimo-cartografo",
+    title: "El último cartógrafo",
+    author: "Tomás Iriarte",
+    year: 2017,
+    genre: "Aventura",
+    pages: 458,
+    price: 26,
+    rating: 4.3,
+    reviews: 502,
+    stock: 4,
+    blurb: "Un cartógrafo del siglo XVIII recibe el encargo de trazar una costa que nadie ha visto. Aventura marítima, ambición científica y una travesía que no devuelve a quien la emprende.",
+    excerpt: "Dibujé la costa con la escuadra y el miedo: lo que no medía, lo inventaba.",
+    cover: "ochre",
+    tags: ["Histórica", "Mar", "Lectura larga"],
+  },
+  {
+    id: "cocina-de-urgencia",
+    title: "Cocina de urgencia",
+    author: "Nadia Belmonte",
+    year: 2024,
+    genre: "Gastronomía",
+    pages: 240,
+    price: 28.9,
+    rating: 4.6,
+    reviews: 267,
+    stock: 15,
+    blurb: "Ciento veinte recetas para cuando no hay tiempo, dinero ni ganas. Con una despensa de diez ingredientes y una lista de la compra para toda la semana.",
+    excerpt: "Cocinar rápido no es cocinar mal: es decidir con orden lo que aún no tienes.",
+    cover: "rust",
+    tags: ["Recetas", "Práctico", "Fotografiado"],
+  },
+  {
+    id: "la-hora-azul",
+    title: "La hora azul",
+    author: "Renata Solís",
+    year: 2016,
+    genre: "Novela",
+    pages: 288,
+    price: 19.5,
+    rating: 4.1,
+    reviews: 174,
+    stock: 8,
+    blurb: "La opera prima de Renata Solís: una mujer hereda un hotel cerrado en temporada baja y decide pasar el invierno sola dentro de él.",
+    excerpt: "El mar se oía desde el pasillo, y con el mar la decisión de no irme todavía.",
+    cover: "sea",
+    tags: ["Opera prima", "Reeditado"],
+  },
+  {
+    id: "pequeno-atlas-de-las-nubes",
+    title: "Pequeño atlas de las nubes",
+    author: "Iván Berenguer",
+    year: 2025,
+    genre: "Ciencia ficción",
+    pages: 344,
+    price: 25.5,
+    rating: 4.9,
+    reviews: 88,
+    stock: 20,
+    blurb: "Una estación meteorológica en órbita baja empieza a recibir mensajes que aún no han sido escritos. Segunda parte de la trilogía del Jardín.",
+    excerpt: "El mensaje llegó once minutos antes de que alguien decidiera enviarlo.",
+    cover: "ink",
+    tags: ["Novedad", "Trilogía", "Premio de crítica"],
+  },
+  {
+    id: "oficio-de-pajaros",
+    title: "Oficio de pájaros",
+    author: "Lucía Ferrán",
+    year: 2015,
+    genre: "Poesía",
+    pages: 112,
+    price: 13.5,
+    rating: 4.4,
+    reviews: 96,
+    stock: 7,
+    blurb: "Primer poemario de Lucía Ferrán, hoy descatalogado. Reeditado con un prólogo inédito de la autora.",
+    excerpt: "Mi abuelo sabía el nombre de cada pájaro y el de ninguna de sus hijas.",
+    cover: "moss",
+    tags: ["Descatalogado", "Reedición"],
+  },
+  {
+    id: "ciudad-de-los-puentes",
+    title: "Ciudad de los puentes",
+    author: "Andrés Kuri",
+    year: 2023,
+    genre: "Novela negra",
+    pages: 392,
+    price: 23.5,
+    rating: 4.5,
+    reviews: 311,
+    stock: 12,
+    blurb: "Segunda entrega de la serie Mireles: un puente derrumbado, siete testigos que cambian de versión y una ciudad que se reconstruye sobre el accidente.",
+    excerpt: "Todos vieron caer el puente. Nadie vio quién lo empujó.",
+    cover: "rust",
+    tags: ["Serie Mireles", "Novela negra", "Recomendado"],
+  },
+];
+
+const FREE_SHIPPING_FROM = 45;
+const SHIPPING_FLAT = 3.9;
+const EXPRESS_SHIPPING = 4.9;
+const STORAGE_KEY = "mt-cart-v1";
+const app = document.querySelector("#contenido");
+const cartCount = document.querySelector("#cart-count");
+const toast = document.querySelector("#toast");
+const currency = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
+const genres = [...new Set(books.map((book) => book.genre))].sort((a, b) => a.localeCompare(b, "es"));
+let cart = readCart();
+let lastOrder = null;
+let toastTimer;
+
+const bagIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>';
+const arrowIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const trashIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg>';
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function formatPrice(value) {
+  return currency.format(value);
+}
+
+function round2(value) {
+  return Math.round((value + Number.EPSILON) * 100) / 100;
+}
+
+function findBook(id) {
+  return books.find((book) => book.id === id);
+}
+
+function normalize(value) {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+function readCart() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((line) => line && typeof line.id === "string" && Number.isFinite(line.qty) && findBook(line.id))
+      .map((line) => ({ id: line.id, qty: Math.min(99, Math.max(1, Math.floor(line.qty))) }));
+  } catch {
+    return [];
+  }
+}
+
+function saveCart() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+  } catch {
+    // La cesta sigue funcionando en memoria si el navegador bloquea el almacenamiento.
+  }
+}
+
+function cartItems() {
+  return cart.map((line) => ({ book: findBook(line.id), qty: line.qty })).filter((line) => line.book);
+}
+
+function cartTotals() {
+  const items = cartItems();
+  const subtotal = round2(items.reduce((sum, item) => sum + item.book.price * item.qty, 0));
+  const count = items.reduce((sum, item) => sum + item.qty, 0);
+  const shipping = count === 0 || subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING_FLAT;
+  return {
+    count,
+    subtotal,
+    shipping,
+    total: round2(subtotal + shipping),
+    freeShippingGap: round2(Math.max(0, FREE_SHIPPING_FROM - subtotal)),
+  };
+}
+
+function updateCartBadge() {
+  const totals = cartTotals();
+  cartCount.textContent = String(totals.count);
+  cartCount.setAttribute("aria-label", `${totals.count} ${totals.count === 1 ? "ejemplar" : "ejemplares"} en la cesta`);
+}
+
+function showToast(message) {
+  clearTimeout(toastTimer);
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2800);
+}
+
+function addToCart(id, qty = 1) {
+  const book = findBook(id);
+  if (!book || book.stock === 0) return;
+  const existing = cart.find((line) => line.id === id);
+  if (existing) existing.qty = Math.min(99, existing.qty + qty);
+  else cart.push({ id, qty: Math.min(99, Math.max(1, qty)) });
+  saveCart();
+  updateCartBadge();
+  showToast(`${book.title} está en la cesta · ${qty} ${qty === 1 ? "ejemplar" : "ejemplares"}`);
+}
+
+function setQuantity(id, qty) {
+  const next = Math.floor(qty);
+  if (next < 1) cart = cart.filter((line) => line.id !== id);
+  else {
+    const line = cart.find((item) => item.id === id);
+    if (line) line.qty = Math.min(99, next);
+  }
+  saveCart();
+  updateCartBadge();
+  renderCart();
+}
+
+function removeFromCart(id) {
+  const book = findBook(id);
+  cart = cart.filter((line) => line.id !== id);
+  saveCart();
+  updateCartBadge();
+  renderCart();
+  if (book) showToast(`${book.title} se ha quitado de la cesta`);
+}
+
+function cover(book, size = "") {
+  const sizeClass = size ? ` cover-${size}` : "";
+  return `<div class="cover cover-${book.cover}${sizeClass}" aria-hidden="true">
+    <span class="cover-title">${escapeHtml(book.title)}</span>
+    <span class="cover-author">${escapeHtml(book.author)}</span>
+    <span class="cover-year">${book.year}</span>
+  </div>`;
+}
+
+function bookCard(book) {
+  return `<article class="book-card">
+    <a class="book-cover-link" href="#/libro/${book.id}" aria-label="Ver ${escapeHtml(book.title)}">${cover(book)}</a>
+    <p class="book-genre">${escapeHtml(book.genre)} · ${book.year}</p>
+    <h3><a href="#/libro/${book.id}">${escapeHtml(book.title)}</a></h3>
+    <p class="book-author">${escapeHtml(book.author)}</p>
+    <div class="book-buy">
+      <span class="book-price">${formatPrice(book.price)}</span>
+      <button class="button button-outline button-sm" type="button" data-add="${book.id}">${bagIcon} Añadir</button>
+    </div>
+  </article>`;
+}
+
+function bookGrid(items, className = "") {
+  return `<div class="book-grid ${className}">${items.map(bookCard).join("")}</div>`;
+}
+
+function emptyBooks() {
+  return `<div class="empty-state">
+    <h2>No encontramos ese libro</h2>
+    <p>Prueba con otro título, autor o género. También puedes limpiar los filtros para volver a ver los doce.</p>
+    <button class="button button-outline" type="button" data-reset-filters>Limpiar filtros</button>
+  </div>`;
+}
+
+function homeView() {
+  const featuredIds = ["cartas-a-una-desconocida", "pequeno-atlas-de-las-nubes", "manual-de-ligereza"];
+  const featured = featuredIds.map(findBook).filter(Boolean);
+  const arrivals = [...books].sort((a, b) => b.year - a.year).slice(0, 8);
+  const heroIds = ["cartas-a-una-desconocida", "norte-silencioso", "los-dias-de-vidrio"];
+  const heroBooks = heroIds.map(findBook).filter(Boolean);
+  const positions = [
+    { left: "0%", top: "8%", rotation: -5, z: 10 },
+    { left: "34%", top: "0%", rotation: 2, z: 9 },
+    { left: "68%", top: "11%", rotation: 6, z: 8 },
+  ];
+
+  return `<section class="hero paper-grain">
+    <div class="shell hero-inner">
+      <div class="rise-in">
+        <p class="eyebrow">Librería independiente · Madrid</p>
+        <h1>Libros escogidos, uno a uno, para leerlos despacio</h1>
+        <p class="hero-copy">Doce títulos en la mesa esta temporada: novela, poesía, ensayo y novela negra. Elige los que quieras y te los enviamos en 24-48 h.</p>
+        <div class="button-row">
+          <a class="button button-clay button-lg" href="#/catalogo">Ver el catálogo ${arrowIcon}</a>
+          <a class="button button-outline button-lg" href="#/catalogo?genero=Poes%C3%ADa&amp;orden=novedad">Novedades</a>
+        </div>
+      </div>
+      <div class="hero-covers" aria-label="Tres libros destacados">
+        ${heroBooks.map((book, index) => {
+          const position = positions[index];
+          return `<a class="hero-book" href="#/libro/${book.id}" style="left:${position.left};top:${position.top};transform:rotate(${position.rotation}deg);--rotation:${position.rotation}deg;z-index:${position.z}" aria-label="Ver ${escapeHtml(book.title)}">${cover(book, "sm")}</a>`;
+        }).join("")}
+      </div>
+    </div>
+  </section>
+
+  <section class="shell section">
+    <div class="section-heading">
+      <div><p class="smallcaps">Esta semana</p><h2>Lo que más se está llevando</h2></div>
+      <a class="section-link" href="#/catalogo">Todo el catálogo ${arrowIcon}</a>
+    </div>
+    ${bookGrid(featured, "book-grid-featured")}
+  </section>
+
+  <section class="genre-band">
+    <div class="shell genre-inner">
+      <p class="smallcaps">Por género</p>
+      <ul class="genre-list">${genres.map((genre) => `<li><a href="#/catalogo?genero=${encodeURIComponent(genre)}&amp;orden=destacado">${escapeHtml(genre)}</a></li>`).join("")}</ul>
+    </div>
+  </section>
+
+  <section class="shell section">
+    <div class="section-heading"><div><p class="smallcaps">Novedades</p><h2>Recién llegados al mostrador</h2></div></div>
+    ${bookGrid(arrivals)}
+  </section>
+
+  <section class="shell section">
+    <div class="club-card paper-grain">
+      <p class="smallcaps">Club de lectura</p>
+      <p class="club-quote">«Cada mes elegimos un título, lo comentamos en la tienda el último jueves y quien lo compra se lleva el marcapáginas de la edición.»</p>
+      <a class="button button-brass button-lg" href="#/catalogo?genero=Ensayo&amp;orden=valoracion">Leer la recomendación del mes</a>
+    </div>
+  </section>`;
+}
+
+function filteredBooks(filters) {
+  const query = normalize(filters.q);
+  const result = books.filter((book) => {
+    const matchesGenre = filters.genero === "Todos" || book.genre === filters.genero;
+    const haystack = normalize([book.title, book.author, book.genre, book.blurb, ...book.tags].join(" "));
+    return matchesGenre && (!query || haystack.includes(query));
+  });
+  const sorters = {
+    novedad: (a, b) => b.year - a.year,
+    valoracion: (a, b) => b.rating - a.rating,
+    "precio-asc": (a, b) => a.price - b.price,
+    "precio-desc": (a, b) => b.price - a.price,
+    titulo: (a, b) => a.title.localeCompare(b.title, "es"),
+  };
+  if (sorters[filters.orden]) result.sort(sorters[filters.orden]);
+  return result;
+}
+
+function catalogResultsMarkup(items) {
+  return `<p class="results-meta"><span>${items.length} ${items.length === 1 ? "título" : "títulos"}</span><span>Ediciones en papel</span></p>
+    ${items.length ? bookGrid(items, "catalog-grid") : emptyBooks()}`;
+}
+
+function catalogView(params) {
+  const filters = {
+    q: params.get("q") || "",
+    genero: genres.includes(params.get("genero")) ? params.get("genero") : "Todos",
+    orden: ["destacado", "novedad", "valoracion", "precio-asc", "precio-desc", "titulo"].includes(params.get("orden")) ? params.get("orden") : "destacado",
+  };
+  const items = filteredBooks(filters);
+  return `<div class="shell section">
+    <header class="page-header">
+      <p class="smallcaps">El catálogo</p>
+      <h1>Doce formas de perder la noción del tiempo</h1>
+      <p>Busca por título o autor, filtra por género y ordena la selección como prefieras.</p>
+    </header>
+    <div class="catalog-layout">
+      <form class="filters" id="filters" role="search">
+        <div class="filter-group"><label for="search">Buscar</label><input class="input" id="search" name="q" type="search" value="${escapeHtml(filters.q)}" placeholder="Título o autor" autocomplete="off" /></div>
+        <div class="filter-group"><label for="genre">Género</label><select class="select" id="genre" name="genero"><option value="Todos">Todos</option>${genres.map((genre) => `<option value="${escapeHtml(genre)}"${filters.genero === genre ? " selected" : ""}>${escapeHtml(genre)}</option>`).join("")}</select></div>
+        <div class="filter-group"><label for="sort">Ordenar</label><select class="select" id="sort" name="orden">
+          ${[["destacado", "Destacados"], ["novedad", "Novedades"], ["valoracion", "Mejor valorados"], ["precio-asc", "Precio: menor a mayor"], ["precio-desc", "Precio: mayor a menor"], ["titulo", "Título"]].map(([value, label]) => `<option value="${value}"${filters.orden === value ? " selected" : ""}>${label}</option>`).join("")}
+        </select></div>
+        <button class="text-button" type="button" data-reset-filters>Limpiar</button>
+      </form>
+      <div id="catalog-results" aria-live="polite">${catalogResultsMarkup(items)}</div>
+    </div>
+  </div>`;
+}
+
+function detailView(book) {
+  const related = books.filter((item) => item.id !== book.id && item.genre === book.genre)
+    .concat(books.filter((item) => item.id !== book.id && item.genre !== book.genre)).slice(0, 4);
+  return `<div class="shell section">
+    <a class="back-link" href="#/catalogo">← Volver al catálogo</a>
+    <div class="detail-layout">
+      <div class="detail-cover">${cover(book, "lg")}</div>
+      <div class="detail-info">
+        <p class="smallcaps">${escapeHtml(book.genre)}</p>
+        <h1>${escapeHtml(book.title)}</h1>
+        <p class="detail-author">${escapeHtml(book.author)} · ${book.year}</p>
+        <div class="rating"><span class="stars" aria-hidden="true">★★★★★</span><span>${book.rating.toFixed(1)} · ${book.reviews} valoraciones</span></div>
+        <p class="detail-blurb">${escapeHtml(book.blurb)}</p>
+        <blockquote class="excerpt">«${escapeHtml(book.excerpt)}»</blockquote>
+        <ul class="tag-list">${book.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join("")}</ul>
+        <div class="purchase-box">
+          <span class="purchase-price">${formatPrice(book.price)}</span>
+          <div class="quantity-field"><label for="detail-quantity">Ejemplares</label><div class="stepper"><button type="button" data-detail-step="-1" aria-label="Quitar un ejemplar">−</button><output id="detail-quantity" aria-live="polite">1</output><button type="button" data-detail-step="1" aria-label="Añadir un ejemplar">+</button></div></div>
+          <button class="button button-clay button-lg" type="button" data-add="${book.id}" data-use-detail-qty>${bagIcon} Añadir a la cesta</button>
+        </div>
+        <p class="stock-note">Quedan ${book.stock} ejemplares · Envío en 24-48 h · Devolución gratuita durante 30 días</p>
+        <dl class="book-facts">
+          <div><dt>Páginas</dt><dd>${book.pages}</dd></div><div><dt>Formato</dt><dd>Tapa blanda con solapas</dd></div>
+          <div><dt>Idioma</dt><dd>Español</dd></div><div><dt>ISBN</dt><dd>978-84-${String(book.year).slice(2)}-${String(book.pages).padStart(4, "0")}-M</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <section class="shell section"><div class="section-heading"><div><p class="smallcaps">Sigue mirando</p><h2>También podría gustarte</h2></div></div>${bookGrid(related)}</section>`;
+}
+
+function cartView() {
+  const items = cartItems();
+  const totals = cartTotals();
+  if (!items.length) {
+    return `<div class="shell empty-state"><p class="smallcaps">Tu cesta</p><h1>La cesta está vacía</h1><p>Aún no has añadido ningún ejemplar. El catálogo tiene doce títulos esperándote.</p><a class="button button-clay button-lg" href="#/catalogo">Ver el catálogo ${arrowIcon}</a></div>`;
+  }
+  const progress = Math.min(100, Math.round((totals.subtotal / FREE_SHIPPING_FROM) * 100));
+  return `<div class="shell section">
+    <header class="page-header cart-header"><div><p class="smallcaps">Tu cesta</p><h1>${totals.count} ${totals.count === 1 ? "ejemplar" : "ejemplares"}</h1></div><button class="button button-ghost button-sm" type="button" data-clear-cart>${trashIcon} Vaciar cesta</button></header>
+    <div class="cart-layout">
+      <ul class="cart-list">${items.map(({ book, qty }) => `<li class="cart-item">
+        <a class="cart-item-cover" href="#/libro/${book.id}">${cover(book, "xs")}</a>
+        <div class="cart-item-info"><div class="cart-item-top"><h2><a href="#/libro/${book.id}">${escapeHtml(book.title)}</a></h2><span class="cart-item-price">${formatPrice(book.price * qty)}</span></div>
+        <p class="cart-item-meta">${escapeHtml(book.author)} · ${escapeHtml(book.genre)} · ${formatPrice(book.price)} c/u</p>
+        <div class="cart-item-actions"><div class="stepper stepper-sm"><button type="button" data-cart-step="-1" data-id="${book.id}" aria-label="Quitar un ejemplar de ${escapeHtml(book.title)}">−</button><output aria-label="Cantidad">${qty}</output><button type="button" data-cart-step="1" data-id="${book.id}" aria-label="Añadir un ejemplar de ${escapeHtml(book.title)}">+</button></div><button class="text-button" type="button" data-remove="${book.id}">${trashIcon} Quitar</button></div></div>
+      </li>`).join("")}</ul>
+      <aside class="summary"><p class="smallcaps">Resumen</p><dl class="summary-lines"><div class="summary-line"><dt>Subtotal</dt><dd>${formatPrice(totals.subtotal)}</dd></div><div class="summary-line"><dt>Envío</dt><dd>${totals.shipping === 0 ? "Gratis" : formatPrice(totals.shipping)}</dd></div><div class="summary-line summary-total"><dt>Total</dt><dd>${formatPrice(totals.total)}</dd></div></dl>
+      <div class="shipping-progress">${totals.freeShippingGap > 0 ? `<p>Te faltan <strong>${formatPrice(totals.freeShippingGap)}</strong> para el envío gratis.</p><div class="progress-track"><div class="progress-value" style="width:${progress}%"></div></div>` : "<p>Tienes envío gratis en este pedido.</p>"}</div>
+      <a class="button button-clay button-lg button-full" href="#/pago">Tramitar pedido ${arrowIcon}</a><a class="summary-continue" href="#/catalogo">Seguir mirando el catálogo</a></aside>
+    </div>
+  </div>`;
+}
+
+function checkoutSummaryMarkup(expres = false) {
+  const items = cartItems();
+  const totals = cartTotals();
+  const shipping = totals.shipping + (expres ? EXPRESS_SHIPPING : 0);
+  const finalTotal = round2(totals.subtotal + shipping);
+  return `<p class="smallcaps">Tu pedido</p><dl class="summary-lines">${items.map(({ book, qty }) => `<div class="summary-line"><dt>${qty} × ${escapeHtml(book.title)}</dt><dd>${formatPrice(book.price * qty)}</dd></div>`).join("")}<div class="summary-line"><dt>Subtotal</dt><dd>${formatPrice(totals.subtotal)}</dd></div><div class="summary-line"><dt>Envío</dt><dd>${shipping === 0 ? "Gratis" : formatPrice(shipping)}</dd></div><div class="summary-line summary-total"><dt>Total</dt><dd id="checkout-total">${formatPrice(finalTotal)}</dd></div></dl><button class="button button-clay button-lg button-full" type="submit" form="checkout-form" id="submit-order">Confirmar pedido · ${formatPrice(finalTotal)}</button><p class="secure-note">Devoluciones gratuitas durante 30 días</p>`;
+}
+
+function checkoutView() {
+  if (!cartItems().length) {
+    return `<div class="shell empty-state"><p class="smallcaps">Pago y envío</p><h1>No hay nada que pagar todavía</h1><p>Añade algún ejemplar a la cesta y vuelve para completar la entrega.</p><a class="button button-clay button-lg" href="#/catalogo">Ver el catálogo</a></div>`;
+  }
+  return `<div class="shell section"><header class="page-header"><p class="smallcaps">Pago y envío</p><h1>Dónde te lo llevamos</h1></header><div class="checkout-layout">
+    <form class="checkout-form" id="checkout-form">
+      <fieldset class="form-section"><legend>Quién lo recibe</legend><div class="form-grid"><div class="field"><label for="name">Nombre y apellido</label><input class="input" id="name" name="nombre" required minlength="2" autocomplete="name" placeholder="María Tébar" /></div><div class="field"><label for="email">Correo electrónico</label><input class="input" id="email" name="email" type="email" required autocomplete="email" placeholder="maria@correo.example" /></div><div class="field"><label for="phone">Teléfono</label><input class="input" id="phone" name="telefono" type="tel" required minlength="9" autocomplete="tel" placeholder="600 00 00 00" /></div></div></fieldset>
+      <fieldset class="form-section"><legend>Dirección de entrega</legend><div class="field"><label for="address">Calle, número y piso</label><input class="input" id="address" name="direccion" required minlength="5" autocomplete="street-address" placeholder="Calle del Tintero 12, 3.º B" /></div><div class="form-grid"><div class="field"><label for="city">Ciudad</label><input class="input" id="city" name="ciudad" required minlength="2" autocomplete="address-level2" placeholder="Madrid" /></div><div class="field"><label for="postal-code">Código postal</label><input class="input" id="postal-code" name="cp" required pattern="[0-9]{5}" inputmode="numeric" autocomplete="postal-code" placeholder="28004" /></div></div></fieldset>
+      <fieldset class="form-section"><legend>Envío</legend><label class="choice-card"><input type="radio" name="envio" value="estandar" checked /><span><span class="choice-title">Estándar · 24-48 h</span><span class="choice-description">${cartTotals().shipping === 0 ? "Gratis" : formatPrice(cartTotals().shipping)}</span></span></label><label class="choice-card"><input type="radio" name="envio" value="expres" /><span><span class="choice-title">Exprés · hoy mismo</span><span class="choice-description">${formatPrice(EXPRESS_SHIPPING)} adicionales</span></span></label></fieldset>
+      <fieldset class="form-section"><legend>Forma de pago</legend><label class="choice-card"><input type="radio" name="pago" value="tarjeta" checked /><span><span class="choice-title">Tarjeta</span><span class="choice-description">Opción de demostración, sin datos bancarios</span></span></label><label class="choice-card"><input type="radio" name="pago" value="contrareembolso" /><span><span class="choice-title">Contra reembolso</span><span class="choice-description">Pagas al repartidor, sin recargo</span></span></label></fieldset>
+      <p class="demo-note">Esta versión es una demostración: confirmar el pedido no realiza ningún cargo.</p>
+    </form>
+    <aside class="summary" id="checkout-summary">${checkoutSummaryMarkup()}</aside>
+  </div></div>`;
+}
+
+function confirmationView() {
+  if (!lastOrder) {
+    return `<div class="shell empty-state"><p class="smallcaps">Pedido</p><h1>No hay un pedido reciente</h1><p>Cuando confirmes una compra de demostración, verás aquí su resumen.</p><a class="button button-clay button-lg" href="#/catalogo">Ver el catálogo</a></div>`;
+  }
+  return `<div class="shell section"><div class="confirmation paper-grain"><span class="confirmation-icon" aria-hidden="true">✓</span><p class="smallcaps">Pedido confirmado</p><h1>Gracias, ${escapeHtml(lastOrder.nombre.split(" ")[0])}</h1><p>Tu pedido <strong>${lastOrder.numero}</strong> está preparado. Te enviaremos el seguimiento a ${escapeHtml(lastOrder.email)}.</p><div class="order-lines">${lastOrder.items.map(({ book, qty }) => `<div class="order-line"><span>${qty} × ${escapeHtml(book.title)}</span><span>${formatPrice(book.price * qty)}</span></div>`).join("")}<div class="order-line"><span>Envío ${lastOrder.expres ? "exprés" : "estándar"}</span><span>${lastOrder.shipping === 0 ? "Gratis" : formatPrice(lastOrder.shipping)}</span></div><div class="order-line order-total"><span>Total</span><span>${formatPrice(lastOrder.total)}</span></div><div class="order-line"><span>Pago</span><span>${lastOrder.pago === "tarjeta" ? "Tarjeta" : "Contra reembolso"}</span></div><div class="order-line"><span>Entrega</span><span>${escapeHtml(lastOrder.direccion)}</span></div></div><p class="demo-note">Pedido de demostración: no se ha realizado ningún cargo.</p><a class="button button-clay button-lg" href="#/catalogo">Volver al catálogo</a></div></div>`;
+}
+
+function notFoundView() {
+  return `<div class="shell empty-state"><p class="smallcaps">Error 404</p><h1>Esta página se ha perdido entre los estantes</h1><p>La dirección no existe, pero los doce libros siguen en su sitio.</p><a class="button button-clay button-lg" href="#/">Volver al inicio</a></div>`;
+}
+
+function getRoute() {
+  const raw = (location.hash || "#/").slice(1).trim();
+  const [path = "/", query = ""] = raw.split("?");
+  return { path: path || "/", params: new URLSearchParams(query) };
+}
+
+function updateNavigation(path) {
+  document.querySelectorAll("[data-nav]").forEach((link) => link.classList.remove("is-active"));
+  const active = path === "/" ? "inicio" : path === "/catalogo" || path.startsWith("/libro/") ? "catalogo" : "";
+  if (active) document.querySelector(`[data-nav="${active}"]`)?.classList.add("is-active");
+}
+
+function setPageMeta(title, description) {
+  document.title = `${title} — MT`;
+  document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+}
+
+function renderRoute() {
+  const { path, params } = getRoute();
+  updateNavigation(path);
+  if (path === "/") {
+    app.innerHTML = homeView();
+    setPageMeta("Novela, poesía y novela negra", "Catálogo seleccionado de doce libros con cesta y envío gratis a partir de 45 €.");
+  } else if (path === "/catalogo") {
+    app.innerHTML = catalogView(params);
+    setPageMeta("Catálogo", "Busca y filtra los doce títulos de la librería MT.");
+  } else if (path.startsWith("/libro/")) {
+    const book = findBook(decodeURIComponent(path.slice("/libro/".length)));
+    app.innerHTML = book ? detailView(book) : notFoundView();
+    setPageMeta(book ? book.title : "Página no encontrada", book ? book.blurb : "La página que buscas no existe.");
+  } else if (path === "/cesta") {
+    app.innerHTML = cartView();
+    setPageMeta("Tu cesta", "Revisa los ejemplares de tu cesta y tramita el pedido.");
+  } else if (path === "/pago") {
+    app.innerHTML = checkoutView();
+    setPageMeta("Pago y envío", "Completa la dirección de entrega y confirma tu pedido de demostración.");
+  } else if (path === "/confirmacion") {
+    app.innerHTML = confirmationView();
+    setPageMeta("Pedido confirmado", "Resumen de tu pedido de libros.");
+  } else {
+    app.innerHTML = notFoundView();
+    setPageMeta("Página no encontrada", "La página que buscas no existe.");
+  }
+}
+
+function renderCart() {
+  if (getRoute().path === "/cesta") app.innerHTML = cartView();
+}
+
+function updateCatalog() {
+  const form = document.querySelector("#filters");
+  const results = document.querySelector("#catalog-results");
+  if (!form || !results) return;
+  const data = new FormData(form);
+  const filters = { q: String(data.get("q") || ""), genero: String(data.get("genero") || "Todos"), orden: String(data.get("orden") || "destacado") };
+  results.innerHTML = catalogResultsMarkup(filteredBooks(filters));
+  const params = new URLSearchParams();
+  if (filters.q) params.set("q", filters.q);
+  if (filters.genero !== "Todos") params.set("genero", filters.genero);
+  if (filters.orden !== "destacado") params.set("orden", filters.orden);
+  const query = params.toString();
+  history.replaceState(null, "", `#/catalogo${query ? `?${query}` : ""}`);
+}
+
+function resetFilters() {
+  location.hash = "#/catalogo";
+  if (getRoute().path === "/catalogo") {
+    app.innerHTML = catalogView(new URLSearchParams());
+  }
+}
+
+function updateCheckoutSummary() {
+  const form = document.querySelector("#checkout-form");
+  const summary = document.querySelector("#checkout-summary");
+  if (!form || !summary) return;
+  const data = new FormData(form);
+  summary.innerHTML = checkoutSummaryMarkup(data.get("envio") === "expres");
+}
+
+function submitOrder(form) {
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
+  const data = new FormData(form);
+  const totals = cartTotals();
+  const expres = data.get("envio") === "expres";
+  const shipping = totals.shipping + (expres ? EXPRESS_SHIPPING : 0);
+  lastOrder = {
+    numero: `VB-${String(Date.now()).slice(-6)}`,
+    items: cartItems(),
+    nombre: String(data.get("nombre")).trim(),
+    email: String(data.get("email")).trim(),
+    direccion: `${String(data.get("direccion")).trim()}, ${String(data.get("cp")).trim()} ${String(data.get("ciudad")).trim()}`,
+    pago: String(data.get("pago")),
+    expres,
+    shipping,
+    total: round2(totals.subtotal + shipping),
+  };
+  cart = [];
+  saveCart();
+  updateCartBadge();
+  location.hash = "#/confirmacion";
+}
+
+app.addEventListener("click", (event) => {
+  const addButton = event.target.closest("[data-add]");
+  if (addButton) {
+    const quantity = addButton.hasAttribute("data-use-detail-qty") ? Number(document.querySelector("#detail-quantity")?.textContent || 1) : 1;
+    addToCart(addButton.dataset.add, quantity);
+    return;
+  }
+
+  const detailStep = event.target.closest("[data-detail-step]");
+  if (detailStep) {
+    const output = document.querySelector("#detail-quantity");
+    if (output) output.textContent = String(Math.min(99, Math.max(1, Number(output.textContent) + Number(detailStep.dataset.detailStep))));
+    return;
+  }
+
+  const cartStep = event.target.closest("[data-cart-step]");
+  if (cartStep) {
+    const line = cart.find((item) => item.id === cartStep.dataset.id);
+    if (line) setQuantity(line.id, line.qty + Number(cartStep.dataset.cartStep));
+    return;
+  }
+
+  const removeButton = event.target.closest("[data-remove]");
+  if (removeButton) {
+    removeFromCart(removeButton.dataset.remove);
+    return;
+  }
+
+  if (event.target.closest("[data-clear-cart]")) {
+    cart = [];
+    saveCart();
+    updateCartBadge();
+    renderCart();
+    showToast("La cesta está vacía");
+    return;
+  }
+
+  if (event.target.closest("[data-reset-filters]")) resetFilters();
+});
+
+app.addEventListener("input", (event) => {
+  if (event.target.closest("#filters")) updateCatalog();
+});
+
+app.addEventListener("change", (event) => {
+  if (event.target.closest("#filters")) updateCatalog();
+  if (event.target.name === "envio" && event.target.closest("#checkout-form")) updateCheckoutSummary();
+});
+
+app.addEventListener("submit", (event) => {
+  if (event.target.id === "filters") event.preventDefault();
+  if (event.target.id === "checkout-form") {
+    event.preventDefault();
+    submitOrder(event.target);
+  }
+});
+
+window.addEventListener("hashchange", () => {
+  renderRoute();
+  window.scrollTo({ top: 0, behavior: "instant" });
+});
+
+document.querySelector("#current-year").textContent = String(new Date().getFullYear());
+updateCartBadge();
+renderRoute();
+
+    </script>
+  </body>
+</html>
